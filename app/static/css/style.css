@@ -949,3 +949,47 @@ html, body {
     padding: 50px;
 }
 
+.question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    counter-reset: step-counter;
+}
+
+.question-box {
+    counter-increment: step-counter;
+    display: flex;
+    text-align: start;
+    background-color: #dfe5ee;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.question-box::before {
+    content: counter(step-counter) ".";
+    margin-right: 6px;
+}
+
+.question-text {
+    text-transform: capitalize;
+}
+
+.question-actions {
+    margin-left: auto;
+    width: 30%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.question-detail {
+    width: 20%;
+}
+
+.question-detail.catagory {
+    width: 60%;
+}
+
+.question-detail.select {
+    padding-right: 12px;
+    text-align: end;
+}

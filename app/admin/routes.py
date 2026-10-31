@@ -22,6 +22,21 @@ def panel():
     flash("You are not allowed access this page!", 'danger')
     return redirect(url_for('home'))
 
+
+@admin_bp.route("/questions")
+def view_questions():
+    if "user_id" not in session:
+            flash("Please login first!", 'danger')
+            return redirect(url_for('auth.login'))
+    
+    user = Users.query.get(session.get("user_id"))
+    if user.username != "admin":
+        flash("You are not allowed to access this page!", 'danger')
+        return redirect(url_for('home'))
+
+    questions = Questions.query.all()
+    return render_template("admin/questions.html", questions=questions)
+
 @admin_bp.route("/create-quiz", methods = ["GET","POST"])
 def create_quiz():
     if "user_id" not in session:
@@ -45,7 +60,7 @@ def create_quiz():
             flash("Question Added Sccessfully!", 'success')
             return redirect(url_for("admin.create_quiz"))
 
-        return render_template("admin/create_quiz.html")
+        return render_template("admin/view_quiz.html")
 
     flash("You are not allowed to access this page!", 'danger')
     return redirect(url_for('home'))

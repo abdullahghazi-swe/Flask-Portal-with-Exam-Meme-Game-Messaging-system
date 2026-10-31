@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}
+Questions List
+{% endblock %}
+
+{% block content %}
+    <h3>Questions List</h3>
+    <div class="question-list">
+        {% for question in questions %}
+            <div class="question-box">
+                <div class="question-text">{{ question.q_text }}</div>
+                <div class="question-actions">
+                    <div class="question-detail catagory">Programming</div>
+                    <div class="question-detail edit">🖊️</div>
+                    <div class="question-detail select"><input type="checkbox"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
