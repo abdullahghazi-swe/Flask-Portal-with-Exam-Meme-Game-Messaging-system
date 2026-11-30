@@ -4,14 +4,29 @@ Questions List
 {% endblock %}
 
 {% block content %}
-    <h3>Questions List</h3>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <h3 class="questions-header">Questions List
+        <a href="{{ url_for('admin.create_quiz') }}" class="add-question">+ Add Question</a>
+    </h3>
     <div class="question-list">
         {% for question in questions %}
             <div class="question-box">
                 <div class="question-text">{{ question.q_text }}</div>
                 <div class="question-actions">
                     <div class="question-detail catagory">Programming</div>
-                    <div class="question-detail edit">🖊️</div>
+                    <a href="{{ url_for('admin.edit_question', id=question.id) }}" class="question-detail edit">🖊️</a>
                     <div class="question-detail select"><input type="checkbox"></div>
                 </div>
             </div>

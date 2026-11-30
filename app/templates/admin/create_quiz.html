@@ -4,20 +4,41 @@ Registration
 {% endblock %}
 
 {% block content %}
-<h3>Create Quiz Page!</h3>
-<form action="{{ url_for('admin.create_quiz') }}" method="POST">
-    <label for="question">Question:</label>
-    <input type="text" name="question" placeholder="Enter a Question" required>
-    <br><br>
+<h3 class="add-question-head">
+  <a href="{{ url_for('admin.view_questions') }}">←</a>
+  {% if q %}
+    Edit Question
+  {% else %}
+    Add a Question
+  {% endif %}
+</h3>
+<form action="{{ url_for('admin.edit_question', id=q.id) if q else url_for('admin.create_quiz') }}" method="POST" class="add-question-form">
+  <div class="question-input-group question">
+    <label for="question">Question</label>
+    <input type="text" name="question" placeholder="Enter a Question" value="{{ q.q_text if q else '' }}" required>
+  </div>
+  <div>
     <label for="answer">Correct Answer:</label>
     <select name="answer">
-        <option value="True">True</option>
-        <option value="">False</option>
+        <option value="True" {% if q and q.answer %} selected {% endif %}>True</option>
+        <option value="" {% if q and not q.answer %} selected {% endif %}>False</option>
     </select>
-    <br><br>
-    <button type="submit" class="btn btn-primary">Submit</button>
-    <br>
+  </div>
+  <div>
+    <label for="active">Active:</label>
+    <input type="checkbox" name="active">
+  </div>
+  <div class="question-form-footer">
+    <button type="submit" class="">
+      {% if q %}
+        Save
+      {% else %}
+        Add Question
+      {% endif %}
+    </button>
+  </div>
 </form>
+
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}
     {% for category, message in messages %}

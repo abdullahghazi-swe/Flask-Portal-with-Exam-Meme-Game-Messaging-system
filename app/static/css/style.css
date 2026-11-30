@@ -949,6 +949,12 @@ html, body {
     padding: 50px;
 }
 
+.questions-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
 .question-list {
     display: flex;
     flex-direction: column;
@@ -970,10 +976,6 @@ html, body {
     margin-right: 6px;
 }
 
-.question-text {
-    text-transform: capitalize;
-}
-
 .question-actions {
     margin-left: auto;
     width: 30%;
@@ -992,4 +994,91 @@ html, body {
 .question-detail.select {
     padding-right: 12px;
     text-align: end;
+}
+
+.question-detail.edit {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.add-question {
+    text-decoration: none;
+    background-color: #3a51fd;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 4px 8px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-question-head {
+    padding: 16px 0;
+    position: relative;
+}
+
+.add-question-head a{
+    position: absolute;
+    left: 0;
+    background: rgb(202, 201, 201);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    color: #383f46;
+    font-size: 28px;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    padding-top: -8px;
+}
+
+.add-question-form {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 16px;
+}
+
+.add-question-form .question-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.question-input-group.question {
+    width: 100%;
+}
+
+.add-question-form label {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.add-question-form input,
+.add-question-form select {
+    border-radius: 12px;
+    border: 1px solid rgb(102, 101, 101);
+    padding: 4px 12px;
+    font-size: 16px;
+}
+
+.question-form-footer {
+    width: 100%;
+    display: flex;
+    justify-content: end;
+}
+
+.add-question-form button {
+    border-radius: 8px;
+    background-color: #3a51fd;
+    color: white;
+    padding: 4px 24px;
+    border: none;
+    font-size: 17px;
 }

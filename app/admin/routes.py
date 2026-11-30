@@ -60,10 +60,38 @@ def create_quiz():
             flash("Question Added Sccessfully!", 'success')
             return redirect(url_for("admin.create_quiz"))
 
-        return render_template("admin/view_quiz.html")
+        return render_template("admin/create_quiz.html")
 
     flash("You are not allowed to access this page!", 'danger')
     return redirect(url_for('home'))
+
+@admin_bp.route("/edit-question/<id>", methods = ["GET","POST"])
+def edit_question(id):
+    if "user_id" not in session:
+            flash("Please login first!", 'danger')
+            return redirect(url_for('auth.login'))
+    
+    user = Users.query.get(session.get("user_id"))
+
+    if user.username != "admin":
+        flash("You are not allowed to access this page!", 'danger')
+        return redirect(url_for('home'))
+    
+    question = Questions.query.get(id)
+
+    if not question:
+        return redirect(url_for('admin.view_questions'))
+
+    if request.method == "POST":
+        question.q_text = request.form.get('question')
+        question.answer = bool(request.form.get('answer'))
+
+        db.session.commit()
+        flash("Question updated sucessfully!", 'success')
+        return redirect(url_for('admin.view_questions'))
+        
+    return render_template("admin/create_quiz.html", q=question)
+    
 
 @admin_bp.route("/add-words", methods=["POST", "GET"])
 def adding_word():
