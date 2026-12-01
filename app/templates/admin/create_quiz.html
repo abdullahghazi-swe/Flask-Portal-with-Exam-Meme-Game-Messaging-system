@@ -17,6 +17,10 @@ Registration
     <label for="question">Question</label>
     <input type="text" name="question" placeholder="Enter a Question" value="{{ q.q_text if q else '' }}" required>
   </div>
+  <div class="question-input-group catagory">
+    <label for="catagory">Catagory:</label>
+    <input type="text" name="catagory" placeholder="e.g. programming" value="{{ q.catagory if q else '' }}" required>
+  </div>
   <div>
     <label for="answer">Correct Answer:</label>
     <select name="answer">
@@ -26,10 +30,10 @@ Registration
   </div>
   <div>
     <label for="active">Active:</label>
-    <input type="checkbox" name="active">
+    <input type="checkbox" name="active" {% if q.active %} checked {% endif %}>
   </div>
   <div class="question-form-footer">
-    <button type="submit" class="">
+    <button type="submit" class="add-q-btn">
       {% if q %}
         Save
       {% else %}
@@ -38,6 +42,13 @@ Registration
     </button>
   </div>
 </form>
+
+{% if q %}
+  <form method="POST" action="{{ url_for('admin.delete_question') }}">
+    <input type="hidden" name="id" value="{{ q.id }}">
+    <button class="question-del-btn">Delete</button>
+  </form>
+{% endif %}
 
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}

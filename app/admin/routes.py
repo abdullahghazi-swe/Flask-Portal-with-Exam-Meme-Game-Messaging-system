@@ -47,13 +47,18 @@ def create_quiz():
     if user.username == "admin":
 
         if request.method == "POST":
-            q = request.form.get("question")
-            a = bool(request.form.get("answer"))
+            ques = request.form.get("question")
+            ans = bool(request.form.get("answer"))
+            cata = request.form.get("catagory")
+            active = request.form.get("active") == "on"
 
             question = Questions(
-                q_text = q,
-                answer = a
+                q_text = ques,
+                catagory = cata,
+                answer = ans,
+                active = active
             )
+
             db.session.add(question)
             db.session.commit()
 
@@ -85,13 +90,34 @@ def edit_question(id):
     if request.method == "POST":
         question.q_text = request.form.get('question')
         question.answer = bool(request.form.get('answer'))
+        question.catagory = request.form.get('catagory')
+        question.active = request.form.get('active') == "on"
 
         db.session.commit()
         flash("Question updated sucessfully!", 'success')
         return redirect(url_for('admin.view_questions'))
         
     return render_template("admin/create_quiz.html", q=question)
+
+@admin_bp.route("/del-question/", methods = ["POST"])
+def delete_question():
+    if "user_id" not in session:
+            flash("Please login first!", 'danger')
+            return redirect(url_for('auth.login'))
     
+    user = Users.query.get(session.get("user_id"))
+
+    if user.username != "admin":
+        flash("You are not allowed to access this page!", 'danger')
+        return redirect(url_for('home'))
+
+    id = request.form.get("id")
+
+    question = Questions.query.get(id)
+    db.session.delete(question)
+    db.session.commit()
+    return redirect(url_for('admin.view_questions'))
+
 
 @admin_bp.route("/add-words", methods=["POST", "GET"])
 def adding_word():

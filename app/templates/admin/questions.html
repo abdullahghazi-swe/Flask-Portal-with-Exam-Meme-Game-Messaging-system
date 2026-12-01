@@ -25,9 +25,9 @@ Questions List
             <div class="question-box">
                 <div class="question-text">{{ question.q_text }}</div>
                 <div class="question-actions">
-                    <div class="question-detail catagory">Programming</div>
+                    <div class="question-detail catagory">{{ question.catagory }}</div>
                     <a href="{{ url_for('admin.edit_question', id=question.id) }}" class="question-detail edit">🖊️</a>
-                    <div class="question-detail select"><input type="checkbox"></div>
+                    <div class="question-detail select"><input type="checkbox" {% if question.active %} checked {% endif %} disabled></div>
                 </div>
             </div>
         {% endfor %}

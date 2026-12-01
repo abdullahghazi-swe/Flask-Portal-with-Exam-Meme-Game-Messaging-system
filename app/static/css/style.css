@@ -989,6 +989,7 @@ html, body {
 
 .question-detail.catagory {
     width: 60%;
+    text-transform: capitalize;
 }
 
 .question-detail.select {
@@ -1055,6 +1056,10 @@ html, body {
     width: 100%;
 }
 
+.question-input-group.catagory {
+    flex-direction: row;
+}
+
 .add-question-form label {
     font-size: 18px;
     font-weight: 600;
@@ -1072,13 +1077,24 @@ html, body {
     width: 100%;
     display: flex;
     justify-content: end;
+    gap: 25px;
 }
 
-.add-question-form button {
+.add-question-form .add-q-btn {
     border-radius: 8px;
     background-color: #3a51fd;
     color: white;
     padding: 4px 24px;
     border: none;
+    font-size: 17px;
+}
+
+.question-del-btn {
+    text-align: start;
+    border-radius: 8px;
+    background-color: #f3d2d2;
+    color: rgb(151, 40, 40);
+    border: 1px solid rgb(151, 40, 40);;
+    padding: 4px 24px;
     font-size: 17px;
 }
