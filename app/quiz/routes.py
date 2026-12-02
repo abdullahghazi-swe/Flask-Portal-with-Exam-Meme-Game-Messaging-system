@@ -1,5 +1,5 @@
 from flask import render_template, session, redirect, url_for, request, flash, jsonify
-from ..models import db, Questions, Results, Users
+from ..models import db, Questions, Results
 from .simple_api import convertor
 from sqlalchemy.sql import func
 from . import quiz_bp
@@ -10,12 +10,12 @@ def quiz():
         flash("Please login first!", 'danger')
         return redirect(url_for('auth.login'))
     
-    questions = Questions.query.order_by(func.random()).limit(10).all()
+    questions = Questions.query.filter_by(active=True).order_by(func.random()).limit(10).all()
     return render_template("quiz/quiz.html", questions=questions)
     
 
-@quiz_bp.route("/result", methods = ["GET", "POST"])
-def result():
+@quiz_bp.route("/stats", methods = ["GET", "POST"])
+def stats():
     if "user_id" not in session:
         flash("Please login first!", 'danger')
         return redirect(url_for('auth.login'))
@@ -28,24 +28,20 @@ def result():
             
         for key, value in request.form.items():
             q_id = int(key)
-            u_ans = True if  value == "True" else False
+            u_ans = True if value == "True" else False
             
             question = Questions.query.get(q_id)
             if question and question.answer == u_ans:
                 score += 1
 
-        result = Results.query.filter_by(user_id=id).first()
-        if result:
-            result.score = score
-        else:
-            new_result = Results(user_id=id, score=score)
-            db.session.add(new_result)
+        new_result = Results(user_id=id, score=score)
+        db.session.add(new_result)
 
         db.session.commit()
 
-    result = Results.query.filter_by(user_id=id).first()
+    results = Results.query.filter_by(user_id=id).all()
 
-    return render_template("quiz/result.html", result=result)
+    return render_template("quiz/result.html", results=results)
     
 @quiz_bp.route("/api")
 def data():

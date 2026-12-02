@@ -1,5 +1,5 @@
 from ..extensions import db
-
+from datetime import datetime, timezone
 
 class Questions(db.Model):
         id = db.Column(db.Integer, primary_key = True)
@@ -12,3 +12,4 @@ class Results(db.Model):
         id = db.Column(db.Integer, primary_key = True)
         user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
         score = db.Column(db.Integer, nullable = False)
+        created_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False) 

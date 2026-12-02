@@ -4,8 +4,8 @@ Home
 {% endblock %}
 
 {% block content %}
-<h3>Welcome to Quiz!</h3>
-<form action="{{ url_for('quiz.result') }}" method="POST">
+<h3 class="quiz-title">Select Correct answer to question</h3>
+<form action="{{ url_for('quiz.stats') }}" method="POST">
   {% for q in questions %}
     <p>{{ loop.index }}. {{ q.q_text }}</p>
     <label>
