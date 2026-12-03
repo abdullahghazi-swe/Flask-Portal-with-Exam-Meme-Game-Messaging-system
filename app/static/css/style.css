@@ -1103,3 +1103,34 @@ html, body {
     padding: 8px 0;
     margin-bottom: 16px;
 }
+
+.results {
+    margin-bottom: 24px;
+}
+
+.result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    padding: 8px 12px;
+    background-color: #5b5c5c;
+    color: white;
+    margin-bottom: 8px;
+    border-radius: 12px;
+}
+
+.result-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    padding: 8px 12px;
+    background-color: #dbdddd;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+.result-entry p {
+    margin: 0;
+}

@@ -6,14 +6,24 @@ Result
 {% block content %}
     <h3 class="quiz-title">Quiz Stats</h3>
     
-    {% if result[0] %}
-        {% if result.score >= 7 %}
-            <p>Congratulation You have passed, Marks:{{ result.score }}</p>
-        {% else %}
-            <p>You have failed, Marks:{{ result.score }}</p>
-        {% endif %}
+    {% if results %}
+        <div class="results">
+            <div class="result-head">
+            <h5>Attempted at</h5>
+            <h5>Score</h5>
+            <h5>Status</h5>        
+            </div>
+            {% for result in results %}
+                <div class="result-entry">
+                    <p>{{ result.created_at.strftime('%d %b, %Y %I:%M %p') }}</p>
+                    <span>{{ result.score }}</span>
+                    <span>{% if result.score > 5 %} Passed {% else %} Failed {% endif%}</span>
+                </div>
+            {% endfor %}
+        </div>
+    
     {% else %}
-        <p>Please Take Test to view your result!</p>
+        <p>Please Take Test to view your results!</p>
     {% endif %}
 
     <a href="{{ url_for('quiz.quiz') }}" class="btn btn-info exam-button">Start Quiz</a>
