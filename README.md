@@ -61,9 +61,7 @@ This is a beginner project and may contain bugs<br>
 
 ## Upcoming Features
 
-- New UI
+- New UI for auth
 - Make fully Mobile responsive
-- Change Exam to survey
 - Add Live Chat
-- Fix Major Bugs
 - Make it secure and Modern

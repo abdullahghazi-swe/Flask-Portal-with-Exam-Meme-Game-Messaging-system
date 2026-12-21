@@ -34,6 +34,7 @@
 
       <div class="nav-right">
         {% if 'user_id' in session %}
+        <button class="search-toggle">{{ search_icon("btn-icon") | safe }}</button>
         <button id="menu-toggle" class="menu-toggle">☰</button>
         <div class="dropdown" id="dropdown">
           <button data-bs-toggle="modal" data-bs-target="#exampleModalR" class="dropdown-links">{{ report_icon() }}Report</button>
