@@ -92,8 +92,8 @@ Inbox
           {% endfor %}
           </div>
         <div>
-          <form action="{{ url_for('message.new_msg') }}#chat" method="POST">
-            <input type="hidden" name="his_id" value="{{ other.id }}">
+          <form id="message-form">  {# action="{{ url_for('message.new_msg') }}#chat" #}
+            <input type="hidden" name="reciever_id" value="{{ other.id }}">
             <input type="text" name="newMsg" placeholder="Type a message" class="msg-input" autocomplete="off" autofocus>
             <button type="submit" class="send-button">Send</button>
           </form>
@@ -121,11 +121,25 @@ Inbox
 {% block scripts %}
 
   <script>
+    document.querySelector('#message-form').addEventListener('submit', sendMessage)
     function bottom_scroll(){
       const scroll_box = document.getElementById("scrollbox")
       scroll_box.scrollTop = scroll_box.scrollHeight
     }
     bottom_scroll()
+    async function sendMessage(e) {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const message = JSON.stringify(Object.fromEntries(formData));
+      fetch("{{ url_for('message.send_api') }}", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: message
+      }
+      )
+    }
+
   </script>
 
 {% endblock %}

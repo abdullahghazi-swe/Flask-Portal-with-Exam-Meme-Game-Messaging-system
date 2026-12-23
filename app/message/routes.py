@@ -1,4 +1,4 @@
-from flask import render_template, session, flash, redirect, url_for, request
+from flask import render_template, session, flash, redirect, url_for, request, jsonify
 from .utils import send, all_chats, search_filter
 from ..models import Users, Messages, db
 from sqlalchemy import or_
@@ -81,6 +81,19 @@ def new_msg():
 
     send(his_info.username, message)
     return redirect(url_for("message.chats", others_id=his_id))
+
+@msg_bp.route("/api/send", methods=["POST"])
+def send_api():
+
+    data = request.get_json()
+    reciever_id = data.get('reciever_id')
+    message = data.get('newMsg')
+
+    # his_info = Users.query.execution_options(include_deleted=True).get(reciever_id)
+
+    # send(his_info.username, message)
+    print(reciever_id, message)
+    return jsonify({"text": "Message Sent sucessfully!"}), 201
 
 
 @msg_bp.route("inbox/search")
