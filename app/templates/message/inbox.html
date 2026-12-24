@@ -94,7 +94,7 @@ Inbox
         <div>
           <form id="message-form">  {# action="{{ url_for('message.new_msg') }}#chat" #}
             <input type="hidden" name="reciever_id" value="{{ other.id }}">
-            <input type="text" name="newMsg" placeholder="Type a message" class="msg-input" autocomplete="off" autofocus>
+            <input type="text" id="newMsg" name="newMsg" placeholder="Type a message" class="msg-input" autocomplete="off" autofocus>
             <button type="submit" class="send-button">Send</button>
           </form>
         </div>
@@ -122,11 +122,49 @@ Inbox
 
   <script>
     document.querySelector('#message-form').addEventListener('submit', sendMessage)
+    const scroll_box = document.getElementById("scrollbox")
     function bottom_scroll(){
-      const scroll_box = document.getElementById("scrollbox")
       scroll_box.scrollTop = scroll_box.scrollHeight
     }
-    bottom_scroll()
+
+    function addTimeStamp() {
+      const allTimes = scroll_box.querySelectorAll('.date-box');
+      const lastTime = allTimes[allTimes.length -1] ?? null;
+
+      if (lastTime && lastTime.textContent.toLowerCase().trim(' ') == "today") return;
+      const newTime = document.createElement('span');
+      newTime.className = "date-box";
+      newTime.textContent = "Today"
+      scroll_box.append(newTime);
+    }
+
+    function getLocalTime() {
+      const now = new Date();
+      return now.toLocaleTimeString('en-US', {hour:"2-digit", minute:"2-digit",hour12:true}).toLowerCase();
+    }
+
+    function addMsg(text) {
+      const box = document.createElement('div');
+      const bubble = document.createElement('div');
+      const content = document.createElement('span');
+      const time = document.createElement('span');
+      const icon = document.createElement('i');
+      
+      box.classList.add('msg', 'my');
+      bubble.classList.add('my-bubble');
+      content.classList.add('msg-text');
+      time.classList.add('msg-time');
+      icon.classList.add('bi', 'bi-check2', 'read')
+
+      content.textContent = text;
+      time.textContent = getLocalTime();
+      box.appendChild(bubble);
+      bubble.append(content, time)
+      time.append(icon);
+
+      scroll_box.append(box);
+    }
+    
     async function sendMessage(e) {
       e.preventDefault();
 
@@ -136,10 +174,14 @@ Inbox
         method: "POST",
         headers: {'Content-Type': 'application/json'},
         body: message
-      }
-      )
+      })
+      document.querySelector('#newMsg').value = ""
+      addTimeStamp();
+      addMsg(formData.get('newMsg'));
+      bottom_scroll();
     }
 
+    bottom_scroll()
   </script>
 
 {% endblock %}
