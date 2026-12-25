@@ -87,6 +87,25 @@
           {% block content %} {% endblock %}
         </div>
       </main>
+      {% if 'user_id' in session %}
+      <div class="bottom-bar">
+        <a href="{{ url_for('home') }}" class="bottom-bar-links {% if request.endpoint == 'home' %}current-tab{% endif %}">
+        {{ home_icon() }}
+        </a>
+        <a href="{{ url_for('meme.show_meme') }}" class="bottom-bar-links {% if request.blueprint == 'meme' %}current-tab{% endif %}">
+        {{ meme_icon() }}
+        </a>
+        <a href="{{ url_for('game.game_play') }}" class="bottom-bar-links {% if request.blueprint == 'game' %}current-tab{% endif %}">
+        {{ hangman_icon() }}
+        </a>
+        <a href="{{ url_for('message.inbox') }}" class="bottom-bar-links {% if request.blueprint == 'message' %}current-tab{% endif %}">
+        {{ message_icon() }}
+        </a>
+        <a href="{{ url_for('user.profile') }}" class="bottom-bar-links bottom-bar-profile {% if request.blueprint == 'social' %}current-tab{% endif %}">
+          <img src="{{ url_for('static', filename='images/avatars/' + session['profile_picture']) }}" class="nav-profile" alt="profile-pic">
+        </a>
+      </div>
+      {% endif %}
     </div>
   </div>
 

@@ -71,17 +71,6 @@ def chats(others_id):
     
     return render_template("message/inbox.html", all_msg=our_msgs_timed, id=my_id, chats_list=chats_list, other=other)
 
-
-# @msg_bp.route("/new-msg", methods=["POST"])
-# def new_msg():
-#     his_id = request.form.get("his_id")
-#     message = request.form.get("newMsg")
-
-#     his_info = Users.query.execution_options(include_deleted=True).get(his_id)
-
-#     send(his_info.username, message)
-#     return redirect(url_for("message.chats", others_id=his_id))
-
 @msg_bp.route("/api/send", methods=["POST"])
 def send_api():
 

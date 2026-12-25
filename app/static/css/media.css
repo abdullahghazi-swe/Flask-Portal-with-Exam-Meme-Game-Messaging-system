@@ -114,14 +114,23 @@
         text-wrap: nowrap;
         padding: 2px 8px;
         font-size: 14px;
-    }   
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        padding: 0;
+        margin-bottom: 50px;
+    }
 }
 
 /* profile */
 
 @media (max-width: 767px) {
     .profile-box {
-        margin-top: 35px;
+        margin-top: 15px;
     }
 
     .profile-box .row{
@@ -179,7 +188,6 @@
     .butn-box {
         margin-top: 25px;
         padding-right: 0;
-        margin-left: 0px;
     }
 
     .profile-button {
